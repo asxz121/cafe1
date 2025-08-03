@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: caffe-v2
+    env: node
+    plan: free # الخطة المجانية
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT # Render يتطلب هذا المنفذ
+        value: 10000
+      - fromGroup: caffe-v2-secrets # اسم مجموعة الأسرار 
